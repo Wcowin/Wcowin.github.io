@@ -350,13 +350,13 @@ status: new
 <div class="github-repo-card-wrapper">
   <a
     class="github-repo-card"
-    data-repo="Wcowin/Wcowin.github.io"
+    data-repo="Wcowin/OneClip-License-Manager"
     data-description="简单易用的许可证管理系统，支持激活码生成、验证和设备管理、订单发送等等"
-    data-stars="38"
+    data-stars="39"
     data-forks="2"
     data-license="MIT"
     data-avatar="https://pic4.zhimg.com/100/v2-2c2935c381364513e278726841d93afb_r.jpg"
-    href="https://github.com/One-Clip/OneClip-License-Manager"
+    href="https://github.com/Wcowin/OneClip-License-Manager"
     target="_blank"
     rel="noopener noreferrer"
   ></a>
