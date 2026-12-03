@@ -12,7 +12,7 @@ tags:
 
 ### 5.1.1 消息认证的概念
 
-**消息认证（Message Authentication）**是验证消息完整性和来源真实性的过程。它要解决以下几个关键问题：
+**消息认证（Message Authentication）** 是验证消息完整性和来源真实性的过程。它要解决以下几个关键问题：
 
 - **完整性（Integrity）**：确保消息在传输或存储过程中未被篡改
 - **认证性（Authentication）**：确认消息确实来自声称的发送方
@@ -39,7 +39,7 @@ tags:
 
 ### 5.2.1 哈希函数的定义
 
-**哈希函数（Hash Function）**是一个将任意长度的输入映射为固定长度输出的函数：
+**哈希函数（Hash Function）** 是一个将任意长度的输入映射为固定长度输出的函数：
 
 $H: \{0,1\}^* \rightarrow \{0,1\}^n$
 
@@ -71,11 +71,11 @@ $H: \{0,1\}^* \rightarrow \{0,1\}^n$
 
 强抗碰撞性 $\Rightarrow$ 弱抗碰撞性 $\Rightarrow$ 单向性
 
-注：上述箭头表示**强度递减**的方向（即更强的性质蕴含较弱的性质）：碰撞抗性蕴含第二原像抗性，第二原像抗性蕴含原像抗性；但反向不成立——抗原像并不蕴含抗第二原像，抗第二原像也不蕴含抗碰撞。它们不是同一层面的等价逻辑推导链。
+注：上述箭头表示 **强度递减** 的方向（即更强的性质蕴含较弱的性质）：碰撞抗性蕴含第二原像抗性，第二原像抗性蕴含原像抗性；但反向不成立——抗原像并不蕴含抗第二原像，抗第二原像也不蕴含抗碰撞。它们不是同一层面的等价逻辑推导链。
 
 ### 5.2.3 生日攻击与哈希长度
 
-**生日悖论**表明，在一个有 $N$ 个可能值的集合中，只需要大约 $\sqrt{N}$ 次随机选择就有50%的概率出现重复。具体地，抽 $k$ 次时至少一次碰撞的概率约为
+**生日悖论** 表明，在一个有 $N$ 个可能值的集合中，只需要大约 $\sqrt{N}$ 次随机选择就有50%的概率出现重复。具体地，抽 $k$ 次时至少一次碰撞的概率约为
 
 $$
 1-\exp\!\left(-\frac{k(k-1)}{2N}\right),
@@ -88,7 +88,7 @@ $$
 - 暴力破解单向性需要 $2^n$ 次操作
 - 暴力破解抗碰撞性只需要 $2^{n/2}$ 次操作
 
-因此，为了提供 $k$ 比特的**抗碰撞**安全强度（基于生日界）：
+因此，为了提供 $k$ 比特的 **抗碰撞** 安全强度（基于生日界）：
 
 - 哈希函数的输出长度应至少为 $2k$ 比特
 - 例如，128比特抗碰撞安全强度需要至少256比特的哈希输出
@@ -105,14 +105,14 @@ $$
 
 **构造过程：**
 
-```
-M = M₁ || M₂ || ... || Mₖ  (分块后的消息)
-H₀ = IV  (初始化向量)
-Hᵢ = f(Hᵢ₋₁, Mᵢ)  for i = 1, 2, ..., k
-H(M) = Hₖ
-```
+把填充后的消息分成 $k$ 个块 $M_1,\dots,M_k$，令
+
+$$
+H_0=IV,\qquad H_i=f(H_{i-1},M_i)\ (1\le i\le k),\qquad H(M)=H_k,
+$$
 
 其中 $f$ 是压缩函数，将 $(n+b)$ 比特输入压缩为 $n$ 比特输出。
+
 ## 5.3 常见哈希算法
 
 ### 5.3.1 MD5（Message Digest 5）
@@ -127,10 +127,10 @@ H(M) = Hₖ
 
 MD5使用Merkle-Damgård构造，压缩函数基于四个非线性函数：
 
-- F(x,y,z) = (x ∧ y) ∨ (¬x ∧ z)
-- G(x,y,z) = (x ∧ z) ∨ (y ∧ ¬z)  
-- H(x,y,z) = x ⊕ y ⊕ z
-- I(x,y,z) = y ⊕ (x ∨ ¬z)
+- $F(x,y,z)=(x\land y)\lor(\lnot x\land z)$
+- $G(x,y,z)=(x\land z)\lor(y\land\lnot z)$
+- $H(x,y,z)=x\oplus y\oplus z$
+- $I(x,y,z)=y\oplus(x\lor\lnot z)$
 
 **安全性状况：**
 
@@ -186,10 +186,10 @@ SHA-2包括多个变种，基于相同的设计原理但参数不同：
 
 **关键函数：**
 
-- Ch(x,y,z) = (x ∧ y) ⊕ (¬x ∧ z)
-- Maj(x,y,z) = (x ∧ y) ⊕ (x ∧ z) ⊕ (y ∧ z)
-- Σ₀(x) = ROTR²(x) ⊕ ROTR¹³(x) ⊕ ROTR²²(x)
-- Σ₁(x) = ROTR⁶(x) ⊕ ROTR¹¹(x) ⊕ ROTR²⁵(x)
+- $\mathrm{Ch}(x,y,z)=(x\land y)\oplus(\lnot x\land z)$
+- $\mathrm{Maj}(x,y,z)=(x\land y)\oplus(x\land z)\oplus(y\land z)$
+- $\Sigma_0(x)=\mathrm{ROTR}^2(x)\oplus\mathrm{ROTR}^{13}(x)\oplus\mathrm{ROTR}^{22}(x)$
+- $\Sigma_1(x)=\mathrm{ROTR}^6(x)\oplus\mathrm{ROTR}^{11}(x)\oplus\mathrm{ROTR}^{25}(x)$
 
 **消息扩展：**
 
@@ -239,13 +239,7 @@ $$
 
 **海绵构造原理：**
 
-```
-状态 = 速率部分(r比特) || 容量部分(c比特)
-总状态大小 = r + c = 1600比特
-
-吸收阶段：将输入数据逐块异或到速率部分
-挤压阶段：从速率部分提取输出数据
-```
+状态由速率部分（$r$ 比特）和容量部分（$c$ 比特）组成，满足 $r+c=1600$。吸收阶段把输入块逐块异或到速率部分；挤压阶段从速率部分取出输出。
 
 **填充与迭代：**
 
@@ -267,15 +261,16 @@ $$
 - 抗长度扩展攻击
 - 更强的安全性证明
 - 支持可变长度输出（SHAKE函数）
+
 ## 5.4 消息认证码（MAC）
 
 ### 5.4.1 MAC的定义与性质
 
-**消息认证码（Message Authentication Code, MAC）**是一个三元组算法 $(Gen, Mac, Vrfy)$：
+**消息认证码（Message Authentication Code, MAC）** 是一个三元组算法 $(\mathsf{Gen},\mathsf{Mac},\mathsf{Vrfy})$：
 
-- **Gen()**: 密钥生成算法，输出密钥 $k$
-- **Mac(k, m)**: 认证算法，输入密钥 $k$ 和消息 $m$，输出认证标签 $t$
-- **Vrfy(k, m, t)**: 验证算法，输入密钥 $k$、消息 $m$ 和标签 $t$，输出接受/拒绝
+- $\mathsf{Gen}()\to k$：密钥生成算法；
+- $\mathsf{Mac}(k,m)\to t$：认证算法，输入密钥 $k$ 和消息 $m$，输出标签 $t$；
+- $\mathsf{Vrfy}(k,m,t)\to\{0,1\}$：验证算法，输出接受或拒绝。
 
 **安全性要求：**
 
@@ -284,19 +279,19 @@ $$
 
 ### 5.4.2 基于哈希函数的MAC（HMAC）
 
-**HMAC构造**是最广泛使用的MAC算法，定义为：
+**HMAC构造** 是最广泛使用的MAC算法，定义为
 
-```
-HMAC(K, M) = H((K ⊕ opad) || H((K ⊕ ipad) || M))
-```
+$$
+\mathrm{HMAC}(K,M)=H\big((K\oplus \mathrm{opad})\Vert H((K\oplus \mathrm{ipad})\Vert M)\big).
+$$
 
 其中：
 
-- H：底层哈希函数
-- K：密钥（如果长度不足则填充零，如果过长则先哈希）
-- opad：外部填充（0x5C重复B次，B为哈希函数块大小）
-- ipad：内部填充（0x36重复B次）
-- ||：连接操作
+- $H$：底层哈希函数
+- $K$：密钥（长度不足补零，过长先哈希）
+- $\mathrm{opad}$：外部填充（`0x5C` 重复 $B$ 次，$B$ 为哈希函数块大小）
+- $\mathrm{ipad}$：内部填充（`0x36` 重复 $B$ 次）
+- $\Vert$：连接操作
 
 **HMAC的优势：**
 
@@ -320,21 +315,20 @@ HMAC的安全性基于以下假设：
 - HMAC-SHA1：基于SHA-1（逐步淘汰）
 - HMAC-SHA256：基于SHA-256（推荐）
 - HMAC-SHA3：基于SHA-3
+
 ### 5.4.3 基于分组密码的MAC
 
 **1. CBC-MAC**
 
-使用分组密码的CBC模式构造MAC：
+使用分组密码的 CBC 模式构造 MAC：令 $C_0=0$，对 $i=1,\dots,n$
 
-```
-C₀ = 0
-Cᵢ = E_K(Cᵢ₋₁ ⊕ Mᵢ)  for i = 1, 2, ..., n
-MAC = Cₙ
-```
+$$
+C_i=E_K(C_{i-1}\oplus M_i),\qquad \mathrm{MAC}=C_n.
+$$
 
 **安全性考虑：**
 
-CBC-MAC 只对**固定长度**消息安全。变长时存在截断/拼接攻击：若已知 $M_1$ 的标签 $T_1=C_n$，再构造
+CBC-MAC 只对 **固定长度** 消息安全。变长时存在截断/拼接攻击：若已知 $M_1$ 的标签 $T_1=C_n$，再构造
 
 $$
 M'=M_1\Vert (M_2\oplus T_1),
@@ -370,31 +364,34 @@ GHASH 的乘法可以并行展开，因此 GMAC 适合高吞吐实现，常与 A
 
 ### 5.4.4 通用哈希函数与MAC
 
-**通用哈希函数**是一类特殊的哈希函数族，具有良好的统计性质：
+**通用哈希函数** 是一类特殊的哈希函数族，具有良好的统计性质：
 
 对于哈希函数族 $\mathcal{H} = \{h_k : k \in \mathcal{K}\}$，如果对于任意不同的 $x, y$：
 
-$$\Pr_{k \leftarrow \mathcal{K}}[h_k(x) = h_k(y)] \leq \frac{1}{|\mathcal{Y}|}$$
+$$
+\Pr_{k \leftarrow \mathcal{K}}[h_k(x) = h_k(y)] \le \frac{1}{|\mathcal{Y}|},
+$$
 
 则称 $\mathcal{H}$ 为通用哈希函数族。
 
 **Wegman-Carter构造：**
 
-```
-MAC_k₁,k₂(m) = h_k₁(m) ⊕ k₂
-```
+$$
+\mathrm{MAC}_{k_1,k_2}(m)=h_{k_1}(m)\oplus k_2.
+$$
 
-其中 $h_{k₁}$ 是通用哈希函数，$k₂$ 是一次性密钥。
+其中 $h_{k_1}$ 是通用哈希函数，$k_2$ 是一次性密钥。
+
 ## 5.5 数字签名与哈希
 
 ### 5.5.1 哈希函数在数字签名中的作用
 
 数字签名通常不直接对消息签名，而是对消息的哈希值签名：
 
-```
-签名生成：σ = Sign_sk(H(m))
-签名验证：Verify_pk(H(m), σ)
-```
+$$
+\sigma=\mathsf{Sign}_{sk}(H(m)),\qquad
+\mathsf{Verify}_{pk}(H(m),\sigma)\to\{0,1\}.
+$$
 
 **使用哈希的原因：**
 
@@ -425,11 +422,11 @@ MAC_k₁,k₂(m) = h_k₁(m) ⊕ k₂
 
 ### 5.6.1 KDF的概念与需求
 
-**密钥派生函数（Key Derivation Function, KDF）**从一个或多个输入值派生出一个或多个密钥：
+**密钥派生函数（Key Derivation Function, KDF）** 从一个或多个输入值派生出一个或多个密钥：
 
-```
-K₁, K₂, ..., Kₙ = KDF(source_key, salt, info, length)
-```
+$$
+K_1,K_2,\dots,K_n=\mathrm{KDF}(\text{source\_key},\text{salt},\text{info},\text{length}).
+$$
 
 **应用场景：**
 
@@ -437,37 +434,38 @@ K₁, K₂, ..., Kₙ = KDF(source_key, salt, info, length)
 - 从密码派生加密密钥
 - 密钥协商后的密钥确认
 - 会话密钥生成
+
 ### 5.6.2 基于哈希的KDF（HKDF）
 
-**HKDF算法**分为两个阶段：
+**HKDF算法** 分为两个阶段：
 
 **1. 提取阶段（Extract）：**
 
-```
-PRK = HMAC(salt, IKM)
-```
+$$
+\mathrm{PRK}=\mathrm{HMAC}(\mathrm{salt},\mathrm{IKM}).
+$$
 
-- IKM：输入密钥材料
-- salt：可选的随机值
-- PRK：伪随机密钥
+- $\mathrm{IKM}$：输入密钥材料
+- $\mathrm{salt}$：可选的随机值
+- $\mathrm{PRK}$：伪随机密钥
 
 **2. 扩展阶段（Expand）：**
 
-```
-T(1) = HMAC(PRK, info || 0x01)
-T(2) = HMAC(PRK, T(1) || info || 0x02)
-...
-T(N) = HMAC(PRK, T(N-1) || info || N)
-OKM = T(1) || T(2) || ... || T(N)[0..L-1]
-```
+令 $T_0$ 为空串，对 $i=1,\dots,N$
+
+$$
+T_i=\mathrm{HMAC}(\mathrm{PRK},T_{i-1}\Vert \mathrm{info}\Vert i),
+$$
+
+输出 $\mathrm{OKM}=T_1\Vert T_2\Vert\cdots\Vert T_N$ 并截取前 $L$ 字节。
 
 ### 5.6.3 基于密码的KDF（PBKDF）
 
-**PBKDF2算法**用于从密码派生密钥：
+**PBKDF2算法** 用于从密码派生密钥：
 
-```
-DK = PBKDF2(Password, Salt, c, dkLen)
-```
+$$
+\mathrm{DK}=\mathrm{PBKDF2}(\mathrm{Password},\mathrm{Salt},c,\mathrm{dkLen}).
+$$
 
 **算法步骤：**
 
@@ -478,7 +476,7 @@ DK = PBKDF2(Password, Salt, c, dkLen)
 
 **参数选择：**
 
-- **迭代次数c**：足够大以抵抗暴力攻击（推荐≥10,000）
+- **迭代次数 $c$**：足够大以抵抗暴力攻击（推荐 $\ge 10{,}000$）
 - **盐值**：随机生成，防止彩虹表攻击
 - **输出长度**：根据应用需求确定
 
@@ -494,6 +492,7 @@ DK = PBKDF2(Password, Salt, c, dkLen)
 - 2015年密码哈希竞赛获胜者
 - 三个变种：Argon2d、Argon2i、Argon2id
 - 可调节时间成本、内存成本和并行度
+
 ## 5.7 哈希函数的应用
 
 ### 5.7.1 数据完整性检查
@@ -516,19 +515,18 @@ DK = PBKDF2(Password, Salt, c, dkLen)
 
 **密码哈希存储：**
 
-```
-stored_hash = hash(password || salt)
-```
+$$
+\text{stored\_hash}=H(\text{password}\Vert \text{salt}).
+$$
 
 **现代密码存储方案：**
 
-```
-// PBKDF2示例
-stored_hash = PBKDF2(password, salt, iterations, key_length)
-
-// Argon2示例  
-stored_hash = Argon2id(password, salt, time_cost, memory_cost, parallelism)
-```
+$$
+\begin{aligned}
+\text{stored\_hash}&=\text{PBKDF2}(\text{password},\text{salt},c,\ell),\\
+\text{stored\_hash}&=\text{Argon2id}(\text{password},\text{salt},t,m,p).
+\end{aligned}
+$$
 
 **安全考虑：**
 
@@ -553,6 +551,7 @@ stored_hash = Argon2id(password, salt, time_cost, memory_cost, parallelism)
 - 使用哈希函数作为熵提取器
 - 从熵源生成伪随机数
 - NIST SP 800-90A标准
+
 ## 5.8 攻击方法与防护
 
 ### 5.8.1 哈希函数攻击
@@ -560,7 +559,7 @@ stored_hash = Argon2id(password, salt, time_cost, memory_cost, parallelism)
 **1. 暴力攻击**
 
 - 原像攻击：尝试所有可能输入
-- 碰撞攻击：生日攻击，复杂度O(2^(n/2))
+- 碰撞攻击：生日攻击，复杂度 $O(2^{n/2})$
 
 **2. 密码分析攻击**
 
@@ -614,6 +613,7 @@ $$
 - 结合多种安全机制
 - 考虑攻击者的能力模型
 - 定期进行安全评估
+
 ## 5.9 标准与实践
 
 ### 5.9.1 国际标准
