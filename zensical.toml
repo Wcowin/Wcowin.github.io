@@ -273,6 +273,7 @@ nav = [
                 { "比特币体系：从零开始理解加密货币" = "blog/Cryptography/Bitcoin.md" },
                 { "密码协议与应用" = "blog/Cryptography/ProtocolAndApplication.md" },
                 { "现代密码学发展" = "blog/Cryptography/ModernCryptography.md" },
+                { "后量子密码学：ML-KEM 与 ML-DSA 原理详解" = "blog/Cryptography/post-quantum-ml-kem-ml-dsa.md" },
             ]},
             { "零知识证明" = [
                 { "可验证计算的本质" = "blog/Cryptography/VerifiableComputation.md" },
