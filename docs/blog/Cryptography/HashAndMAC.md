@@ -75,7 +75,13 @@ $H: \{0,1\}^* \rightarrow \{0,1\}^n$
 
 ### 5.2.3 生日攻击与哈希长度
 
-**生日悖论**表明，在一个有 $N$ 个可能值的集合中，只需要大约 $\sqrt{N}$ 次随机选择就有50%的概率出现重复。
+**生日悖论**表明，在一个有 $N$ 个可能值的集合中，只需要大约 $\sqrt{N}$ 次随机选择就有50%的概率出现重复。具体地，抽 $k$ 次时至少一次碰撞的概率约为
+
+$$
+1-\exp\!\left(-\frac{k(k-1)}{2N}\right),
+$$
+
+令其等于 $1/2$ 得 $k\approx1.177\sqrt{N}$。对 $n$ 比特哈希，$N=2^n$，所以碰撞攻击约需 $2^{n/2}$ 次。
 
 对于 $n$ 比特的哈希函数：
 
@@ -185,6 +191,39 @@ SHA-2包括多个变种，基于相同的设计原理但参数不同：
 - Σ₀(x) = ROTR²(x) ⊕ ROTR¹³(x) ⊕ ROTR²²(x)
 - Σ₁(x) = ROTR⁶(x) ⊕ ROTR¹¹(x) ⊕ ROTR²⁵(x)
 
+**消息扩展：**
+
+当前 512 比特块拆成 16 个 32 比特字 $W_0,\dots,W_{15}$，其余 48 个字按
+
+$$
+W_t=\sigma_1(W_{t-2})+W_{t-7}+\sigma_0(W_{t-15})+W_{t-16}\pmod{2^{32}},
+$$
+
+其中
+
+$$
+\sigma_0(x)=\mathrm{ROTR}^7(x)\oplus\mathrm{ROTR}^{18}(x)\oplus\mathrm{SHR}^3(x),\qquad
+\sigma_1(x)=\mathrm{ROTR}^{17}(x)\oplus\mathrm{ROTR}^{19}(x)\oplus\mathrm{SHR}^{10}(x).
+$$
+
+**压缩函数：**
+
+维护 8 个工作变量 $a,\dots,h$，每轮依次计算
+
+$$
+T_1=h+\Sigma_1(e)+\mathrm{Ch}(e,f,g)+K_t+W_t,\qquad
+T_2=\Sigma_0(a)+\mathrm{Maj}(a,b,c),
+$$
+
+然后更新
+
+$$
+h\leftarrow g,\quad g\leftarrow f,\quad f\leftarrow e,\quad e\leftarrow d+T_1,\quad
+d\leftarrow c,\quad c\leftarrow b,\quad b\leftarrow a,\quad a\leftarrow T_1+T_2.
+$$
+
+64 轮后把工作变量加回链接变量 $H_{i-1}$，得到 $H_i$。
+
 ### 5.3.4 SHA-3（Keccak）
 
 **设计背景：**
@@ -207,6 +246,12 @@ SHA-2包括多个变种，基于相同的设计原理但参数不同：
 吸收阶段：将输入数据逐块异或到速率部分
 挤压阶段：从速率部分提取输出数据
 ```
+
+**填充与迭代：**
+
+消息先做 pad10*1（追加一个 1，补若干 0，最后再补一个 1），使长度为 $r$ 的整数倍；每吸收一个 $r$ 比特块，就把它异或到状态的前 $r$ 位，然后对整个 1600 比特状态应用 Keccak-f 置换。挤压阶段反复输出前 $r$ 位并再次应用 Keccak-f，直到得到所需长度。
+
+容量 $c$ 决定安全上限：碰撞攻击约 $2^{\min(c/2,\,n/2)}$，原像攻击约 $2^{\min(c,\,n)}$，其中 $n$ 是输出长度。SHA3-256 取 $c=512$，使容量侧上限不低于 256 位；碰撞安全实际由输出长度限制在 128 位，原像安全为 256 位。
 
 **SHA-3变种：**
 
@@ -289,23 +334,39 @@ MAC = Cₙ
 
 **安全性考虑：**
 
-- 仅对固定长度消息安全
-- 需要特殊处理可变长度消息
+CBC-MAC 只对**固定长度**消息安全。变长时存在截断/拼接攻击：若已知 $M_1$ 的标签 $T_1=C_n$，再构造
+
+$$
+M'=M_1\Vert (M_2\oplus T_1),
+$$
+
+则第二段的链式输入恰好抵消 $T_1$，最终标签等于 $M_2$ 单独计算的标签。攻击者无需密钥就能把两个已知消息拼成新消息的合法标签。
 
 **2. CMAC（Cipher-based MAC）**
 
-CMAC是CBC-MAC的改进版本，支持可变长度消息：
+CMAC 用子密钥修复变长问题。令 $L=E_K(0^n)$，在 GF($2^n$) 上定义“乘 $x$”：
 
-- 使用子密钥处理最后一个块
-- 根据最后一个块是否完整选择不同的子密钥
+$$
+K_1=2L,\qquad K_2=4L.
+$$
+
+最后一个块完整时异或 $K_1$，不完整时先补 `10*` 再异或 $K_2$，然后做最后一次 CBC 加密。这样不同长度的消息走不同的最后一步，拼接攻击失效。
 
 **3. GMAC（Galois MAC）**
 
-基于GCM模式的认证部分：
+GMAC 是 GCM 的认证部分，在 GF($2^{128}$) 上做多项式求值。把附加数据 $A$ 与密文 $C$ 分成 128 比特块 $X_1,\dots,X_m$，令
 
-- 使用有限域上的多项式运算
-- 支持并行计算
-- 常与AES-GCM一起使用
+$$
+\mathrm{GHASH}_H(X_1,\dots,X_m)=((\cdots((X_1H)\oplus X_2)H\cdots)\oplus X_m)H,
+$$
+
+标签为
+
+$$
+T=E_K(J_0)\oplus \mathrm{GHASH}_H(A\Vert C\Vert \mathrm{len}(A)\Vert \mathrm{len}(C)).
+$$
+
+GHASH 的乘法可以并行展开，因此 GMAC 适合高吞吐实现，常与 AES-GCM 一起使用。
 
 ### 5.4.4 通用哈希函数与MAC
 
@@ -509,9 +570,13 @@ stored_hash = Argon2id(password, salt, time_cost, memory_cost, parallelism)
 
 **3. 长度扩展攻击**
 
-- 针对Merkle-Damgård构造
-- 攻击者可以在不知道密钥的情况下扩展消息
-- HMAC设计专门防范此类攻击
+针对 Merkle-Damgård 构造。已知 $H(M)$ 和 $\mathrm{len}(M)$ 时，攻击者不需要知道 $M$，就能对任意后缀 $X$ 计算
+
+$$
+H\big(M\Vert\mathrm{pad}(M)\Vert X\big)=f\big(H(M),X\big).
+$$
+
+如果协议用 $H(K\Vert M)$ 当 MAC，攻击者就能在末尾追加数据，伪造 $H(K\Vert M\Vert\mathrm{pad}\Vert X)$。HMAC 先对 $(K\oplus ipad)\Vert M$ 做内层哈希，再对 $(K\oplus opad)\Vert$ 内层结果做外层哈希；攻击者拿到的是外层值，无法反推内层状态，因此无法扩展。
 
 ### 5.8.2 MAC攻击
 

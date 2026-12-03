@@ -63,6 +63,7 @@ FinderClip 是一个轻量级的 macOS 菜单栏应用，让你可以在 Finder 
 ### 从源码构建
 
 **方式一：使用 Xcode（推荐）**
+
 ```bash
 git clone https://github.com/Wcowin/Mac-Finder-Clipboard.git
 cd Mac-Finder-Clipboard
@@ -71,6 +72,7 @@ open FinderClip.xcodeproj
 ```
 
 **方式二：命令行构建**
+
 ```bash
 git clone https://github.com/Wcowin/Mac-Finder-Clipboard.git
 cd Mac-Finder-Clipboard

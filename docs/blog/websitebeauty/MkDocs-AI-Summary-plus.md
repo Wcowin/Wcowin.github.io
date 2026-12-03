@@ -187,6 +187,7 @@ plugins:
 根据您选择的AI服务，获取相应的API密钥：
 
 **DeepSeek (推荐)**
+
 1. 访问 [DeepSeek官网](https://platform.deepseek.com/)
 2. 注册账号并登录
 3. 进入API管理页面
@@ -194,6 +195,7 @@ plugins:
 5. 复制密钥备用
 
 **OpenAI**
+
 1. 访问 [OpenAI Platform](https://platform.openai.com/)
 2. 登录您的账号
 3. 进入API Keys页面
@@ -201,12 +203,14 @@ plugins:
 5. 复制密钥备用
 
 **Google Gemini**
+
 1. 访问 [Google AI Studio](https://makersuite.google.com/)
 2. 登录Google账号
 3. 创建新的API密钥
 4. 复制密钥备用
 
 **GLM (智谱AI)(最推荐)**
+
 1. 访问 [智谱AI开放平台](https://open.bigmodel.cn/)
 2. 注册并登录账号
 3. 进入API管理
@@ -250,6 +254,7 @@ AI_SUMMARY_MAX_RETRIES=3
 ```
 
 **重要提示：**
+
 - 只需要配置您计划使用的AI服务的API密钥
 - 确保`.env`文件已添加到`.gitignore`中，避免泄露API密钥
 - API密钥格式因服务而异，请确保复制完整的密钥
@@ -466,16 +471,19 @@ plugins:
 ### 常见问题
 
 **Q: 插件不生成摘要？**
+
 - 检查 API 密钥配置
 - 确保 `local_enabled: true`（本地开发）
 - 验证文件在 `enabled_folders` 中
 
 **Q: CI 构建失败？**
+
 - 确认 GitHub Secrets 中已添加 API 密钥
 - 检查工作流文件中的环境变量名称
 - 确保插件已在工作流中安装
 
 **Q: 如何清除缓存？**
+
 - 配置中设置 `clear_cache: true`
 - 或手动删除 `.ai_cache/` 目录
 
@@ -500,16 +508,19 @@ plugins:
 ## 常见问题
 
 **Q: 插件不生成摘要？**
+
 - 检查 API 密钥配置
 - 确保 `local_enabled: true`（本地开发）
 - 验证文件在 `enabled_folders` 中
 
 **Q: CI 构建失败？**
+
 - 确认 GitHub Secrets 中已添加 API 密钥
 - 检查工作流文件中的环境变量名称
 - 确保插件已在工作流中安装
 
 **Q: 如何清除缓存？**
+
 - 配置中设置 `clear_cache: true`
 - 或手动删除 `.ai_cache/` 目录
 

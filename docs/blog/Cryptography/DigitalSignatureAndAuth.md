@@ -187,13 +187,16 @@ $m'$ 看起来是一串无意义随机数，签名者毫无戒心，但敌手一
 
 1. 计算 $\text{mHash} = H(M)$；
 2. 随机选盐 $\text{salt} \leftarrow \{0,1\}^{\text{sLen}}$；
-3. 拼接 $M' = 0^8 \| \text{mHash} \| \text{salt}$，计算 $H = H(M')$；
-4. 用掩码生成函数 $\text{MGF}$ 生成 $\text{mask} = \text{MGF}(H, \text{emLen}-\text{hLen}-1)$；
-5. $\text{maskedDB} = \text{DB} \oplus \text{mask}$，其中 $\text{DB} = \text{PS} \| 0\text{x}01 \| \text{salt}$；
-6. 组帧 $\text{EM} = \text{maskedDB} \| H \| 0\text{xbc}$；
-7. 签名 $s = \text{EM}^d \bmod N$。
+3. 构造数据块 $\text{DB} = \text{PS} \| 0\text{x}01 \| \text{salt}$，其中 $\text{PS}$ 是若干 `0x00`，使 $\text{DB}$ 长度等于 $\text{emLen}-\text{hLen}-1$；
+4. 拼接 $M' = 0^8 \| \text{mHash} \| \text{salt}$，计算 $\text{hVal} = H(M')$；
+5. 用掩码生成函数 $\text{MGF1}$（以哈希为基础、按计数器拼接的构造）生成 $\text{mask} = \text{MGF1}(\text{hVal}, \text{emLen}-\text{hLen}-1)$；
+6. $\text{maskedDB} = \text{DB} \oplus \text{mask}$；
+7. 组帧 $\text{EM} = \text{maskedDB} \| \text{hVal} \| 0\text{xbc}$；
+8. 签名 $s = \text{EM}^d \bmod N$。
 
-**安全性定理**：在随机预言机模型下，若 RSA 问题困难，则 RSA-PSS 是 EUF-CMA 安全的。
+**安全性定理：**
+
+在随机预言机模型下，若 RSA 问题困难，则 RSA-PSS 是 EUF-CMA 安全的。
 
 关键在于**随机盐**：同一条消息每次签名得到不同的 $\text{EM}$，敌手无法预先构造出能利用 RSA 代数结构的输入，6.3.2–6.3.4 的三个攻击全部失效。
 
@@ -328,6 +331,8 @@ $$
 | 签名大小 | 64 B | 64 B（聚合后可更小） |
 
 **线性性**是最有价值的一点：Schnorr 签名对密钥和 nonce 都是线性组合，因此多方可以把各自的签名份额**相加**成一个普通签名。这直接支撑了 **MuSig2**（n-of-n 多重签名，看起来和单签一模一样）、**门限签名**与**密钥聚合**——比特币 Taproot 升级正是为此引入 Schnorr 签名（BIP 340）。
+
+**可证安全。** Schnorr 在随机预言机模型下的 EUF-CMA 安全性可以用分叉引理（forking lemma）归约到离散对数：若敌手能以不可忽略概率伪造，让它在同一次随机预言机查询处“分叉”，得到对同一承诺 $a$ 的两个不同挑战 $c_1\neq c_2$ 的响应 $z_1,z_2$，就能算出 $x=(z_1-z_2)(c_1-c_2)^{-1}$，与 DLP 困难矛盾。
 
 ### 6.5.4 EdDSA / Ed25519
 

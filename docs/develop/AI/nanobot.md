@@ -61,16 +61,19 @@ nanobot/
 三种安装方式任选其一：
 
 **从 PyPI 安装（稳定版，推荐）：**
+
 ```bash
 pip install nanobot-ai
 ```
 
 **使用 uv 安装（更快）：**
+
 ```bash
 uv tool install nanobot-ai
 ```
 
 **从源码安装（最新功能）：**
+
 ```bash
 git clone https://github.com/HKUDS/nanobot.git
 cd nanobot

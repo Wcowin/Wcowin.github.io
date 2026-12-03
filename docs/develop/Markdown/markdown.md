@@ -173,6 +173,7 @@ hello_world()
 ````
 
 **效果：**
+
 ```python
 def hello_world():
     print("Hello, Markdown!")
@@ -193,6 +194,7 @@ hello_world()
 ```
 
 **效果：**
+
 > 这是一级引用
 >
 > > 这是二级引用
@@ -225,6 +227,7 @@ Markdown 支持内嵌 HTML 标签：
 ```
 
 **效果：**
+
 <div style="color: red; text-align: center;">
   <h3>红色居中标题</h3>
   <p>这是一段红色的文字</p>
@@ -251,6 +254,7 @@ Markdown 支持内嵌 HTML 标签：
 ```
 
 **效果：**
+
 这里有一个脚注[^1]，还有另一个脚注[^note]。
 
 ### 🧮 数学公式

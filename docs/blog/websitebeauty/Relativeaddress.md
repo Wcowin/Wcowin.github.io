@@ -12,6 +12,7 @@ tags:
 ## 1. 图片引用
 
 **推荐写法：**
+
 ```
 ![图片描述](./img/example.png)
 ```
@@ -26,6 +27,7 @@ tags:
 ## 2. PDF 文件引用
 
 **内嵌或下载 PDF：**
+
 ```
 [查看PDF](./files/example.pdf)
 ```
@@ -44,6 +46,7 @@ tags:
 ## 3. 跨页面引用
 
 **引用同一项目下的其他 Markdown 页面：**
+
 ```
 [跳转到其他页面](../otherpage.md)
 ```
@@ -54,6 +57,7 @@ tags:
 ## 4. 静态资源引用
 
 **如 CSS、JS 文件：**
+
 ```html
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/script.js"></script>

@@ -14,6 +14,7 @@ status: deprecated
 [Office2010-2021下载](https://tvs3g25cto.feishu.cn/drive/folder/fldcnFpXs7qXIOFfHH2sSps9tdK)
 ***
 **Windows KMS激活：**
+
 你只需要使用管理员权限运行cmd执行一句命令就足够：
 ```
 slmgr /skms kms.03k.org

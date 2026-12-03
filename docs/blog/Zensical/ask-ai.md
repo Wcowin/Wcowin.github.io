@@ -302,7 +302,8 @@ window.AskAI.clear();
 
 完成所有配置后，测试 Ask AI 功能：
 
-**本地测试**  
+**本地测试**
+
 ```bash
 # 启动开发服务器
 zensical serve

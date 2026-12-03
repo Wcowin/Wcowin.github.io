@@ -10,11 +10,13 @@ tags:
 **自动脚本(全部国内地址)（复制下面一句脚本到终端中粘贴回车)**
 
 **苹果电脑 常规安装脚本（推荐 完全体 几分钟安装完成）：**
+
 ```
 /bin/zsh -c "$(curl -fsSL https://gitee.com/cunkai/HomebrewCN/raw/master/Homebrew.sh)"
 ```
 
 **苹果电脑 极速安装脚本（精简版 几秒钟安装完成）：**
+
 ```
 /bin/zsh -c "$(curl -fsSL https://gitee.com/cunkai/HomebrewCN/raw/master/Homebrew.sh)" speed
 ```
@@ -22,6 +24,7 @@ tags:
 
 
 **苹果电脑 卸载脚本：**
+
 ```
 /bin/zsh -c "$(curl -fsSL https://gitee.com/cunkai/HomebrewCN/raw/master/HomebrewUninstall.sh)"
 ```

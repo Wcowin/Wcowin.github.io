@@ -53,6 +53,8 @@ tags:
 - **ML-DSA**：基于格的数字签名，采用 Fiat–Shamir with Aborts 范式，为当前主推的 PQC 签名方案。
 - **SLH-DSA**：无状态、基于哈希的签名，不依赖格难题，作为与 ML-DSA 不同数学假设的备份方案。
 
+本系列的[后量子密码学：ML-KEM 与 ML-DSA 原理详解](post-quantum-ml-kem-ml-dsa.md)给出了这两种格算法的多项式环、手算流程、参数表与 TLS 握手字节数，可作为本节的标准细节补充。
+
 **后续进展：**
 
 - **2025 年 3 月**：NIST 选定 **HQC** 作为第五个算法（第四轮唯一入选者），作为 ML-KEM 的**备份 KEM**。它基于纠错码而非格，数学假设与 ML-KEM 完全不同，代价是计算与带宽开销更大；NIST 计划先发布草案（FIPS 草案征求意见），**2027 年**完成标准化。详见 [NIST 新闻稿（2025年3月）](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption) 与 [NIST IR 8545](https://csrc.nist.gov/pubs/ir/8545/final)。
@@ -106,6 +108,16 @@ NIST 的立场很明确：**先迁到 2024 年的三个标准，再等备份算�
 - **半同态**：实现简单、性能较好，在联邦学习、安全多方计算中已广泛应用。
 - **全同态（FHE）**：表达能力强，可对密文做任意电路计算，但存在**效率低、密钥与密文膨胀**等问题，目前多用于对性能要求不极端的场景；CKKS 等方案在近似运算、机器学习推理中受到关注。
 
+**形式化定义。** 一个同态加密方案由 $(\mathsf{KeyGen},\mathsf{Enc},\mathsf{Dec},\mathsf{Eval})$ 组成，要求对任意电路 $f$ 与明文 $x$：
+
+$$
+\mathsf{Dec}\big(sk,\ \mathsf{Eval}(pk,f,\mathsf{Enc}(pk,x))\big)=f(x).
+$$
+
+半同态只允许 $f$ 为加法或乘法中的一种；FHE 允许任意电路。
+
+**噪声与自举。** 格基 FHE 的密文带有噪声，每次同态运算都会让噪声增长；一旦超过阈值，解密就会出错。**自举（bootstrapping）** 用加密的私钥对密文做一次“刷新”，把噪声降回安全范围，从而支持任意深度计算，但代价是每次自举都要执行一次解密电路，开销很大。CKKS 则是“近似同态”：它允许解密结果有微小误差，换取对浮点向量运算的高效支持，适合机器学习推理。
+
 同态加密在**联邦学习、隐私外包计算、安全投票**等场景中与差分隐私、安全多方计算结合使用。ISO 已发布同态加密标准（如 ISO/IEC 18033-6:2019），HomomorphicEncryption.org 等组织在推进 FHE 标准化白皮书。
 
 **最新趋势：**
@@ -136,6 +148,8 @@ NIST 的立场很明确：**先迁到 2024 年的三个标准，再等备份算�
 **注：**
 
 ZKP 主打的是**可验证性**而非机密性，天然不抗量子（多数 SNARK 依赖离散对数或配对）；抗量子的 ZKP 方向（如基于哈希/格的证明系统）仍以 STARK 类方案与研究性构造为主。
+
+本系列的[zk-SNARK 原理详解](zkSNARK.md)、[KZG 多项式承诺](KZG.md)和[IPA 多项式承诺与 R1CS](IPA-R1CS.md)给出了从 QAP、可信设置到配对验证的完整公式与可运行代码。
 
 ## 人工智能安全与密码学的交叉
 
@@ -269,7 +283,7 @@ flowchart LR
 - [NIST FIPS 203: ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)、[FIPS 204: ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)、[FIPS 205: SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
 - [NIST SP 800-227: Recommendations for Key-Encapsulation Mechanisms](https://csrc.nist.gov/pubs/sp/800/227/final)
 - [NIST SP 800-232: Ascon-Based Lightweight Cryptography Standards](https://csrc.nist.gov/pubs/sp/800/232/final)
-- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/ipd)（2030 弃用 / 2035 停用时间表）
+- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final)（2030 弃用 / 2035 停用时间表）
 - [IETF RFC 10024: PQ/T Hybrid Key Agreement for TLS 1.3](https://www.rfc-editor.org/info/rfc10024)、[RFC 9954 混合密钥交换框架](https://www.rfc-editor.org/info/rfc9954)、[RFC 9794 PQ/T 术语](https://www.rfc-editor.org/info/rfc9794)
 - [商用密码标准研究院：关于开展新一代商用密码算法征集活动的公告](https://www.niccs.org.cn/symmbzyjy/tzgg/pc/content/1937422988373135360/content_1937422988373135360.html)
 - [Measurement Study of Post-Quantum Readiness of Internet: 2026（arXiv:2606.16473）](https://arxiv.org/html/2606.16473)

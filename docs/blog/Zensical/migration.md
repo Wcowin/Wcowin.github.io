@@ -168,6 +168,7 @@ zensical serve
 #### 手动创建
 
 **原 mkdocs.yml：**
+
 ```yaml
 site_name: My Site
 site_url: https://example.com
@@ -177,6 +178,7 @@ theme:
 ```
 
 **新 zensical.toml：**
+
 ```toml
 [project]
 site_name = "My Site"
@@ -222,6 +224,7 @@ variant = "classic"
 #### 主题特性
 
 **MkDocs:**
+
 ```yaml
 theme:
   features:
@@ -231,6 +234,7 @@ theme:
 ```
 
 **Zensical:**
+
 ```toml
 [project.theme]
 features = [
@@ -243,6 +247,7 @@ features = [
 #### 调色板
 
 **MkDocs:**
+
 ```yaml
 theme:
   palette:
@@ -252,6 +257,7 @@ theme:
 ```
 
 **Zensical:**
+
 ```toml
 [[project.theme.palette]]
 scheme = "default"
@@ -264,6 +270,7 @@ accent = "indigo"
 #### 搜索插件
 
 **MkDocs:**
+
 ```yaml
 plugins:
   - search:
@@ -271,6 +278,7 @@ plugins:
 ```
 
 **Zensical:**
+
 ```toml
 [project.plugins.search]
 separator = '[\s\u200b\-]'
@@ -279,6 +287,7 @@ separator = '[\s\u200b\-]'
 #### 博客插件
 
 **MkDocs (需要 mkdocs-material-blog 插件):**
+
 ```yaml
 plugins:
   - blog:
@@ -291,6 +300,7 @@ plugins:
 #### 标签插件
 
 **MkDocs:**
+
 ```yaml
 plugins:
   - tags
@@ -308,12 +318,14 @@ plugins:
 #### CSS 文件
 
 **MkDocs:**
+
 ```yaml
 extra_css:
   - stylesheets/extra.css
 ```
 
 **Zensical:**
+
 ```toml
 extra_css = [
     "stylesheets/extra.css",
@@ -328,12 +340,14 @@ CSS 文件内容通常不需要修改，但注意：
 #### JavaScript 文件
 
 **MkDocs:**
+
 ```yaml
 extra_javascript:
   - javascripts/extra.js
 ```
 
 **Zensical:**
+
 ```toml
 extra_javascript = [
     "javascripts/extra.js",
@@ -361,6 +375,7 @@ document$.subscribe(function() {
 #### 简单导航
 
 **MkDocs:**
+
 ```yaml
 nav:
   - Home: index.md
@@ -368,6 +383,7 @@ nav:
 ```
 
 **Zensical:**
+
 ```toml
 nav = [
     { "Home" = "index.md" },
@@ -378,6 +394,7 @@ nav = [
 #### 嵌套导航
 
 **MkDocs:**
+
 ```yaml
 nav:
   - Home: index.md
@@ -389,6 +406,7 @@ nav:
 ```
 
 **Zensical:**
+
 ```toml
 nav = [
     { "Home" = "index.md" },
@@ -407,6 +425,7 @@ nav = [
 #### 基础扩展
 
 **MkDocs:**
+
 ```yaml
 markdown_extensions:
   - abbr
@@ -415,6 +434,7 @@ markdown_extensions:
 ```
 
 **Zensical:**
+
 ```toml
 [project.markdown_extensions]
 abbr = {}

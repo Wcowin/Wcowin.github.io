@@ -9,6 +9,7 @@ tags:
 Github仓库地址：[facial-recognition-system](https://github.com/Wcowin/facial-recognition-system){target="_blank"}
 
 **原文：**
+
 >Bilibili:  [用300行代码实现人脸识别系统_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1ZZ4y1S76N/){target="_blank"}
 
 > CSDN博客： [用300行Python代码实现一个人脸识别系统_dejahu的博客-CSDN博客](https://blog.csdn.net/ECHOSON/article/details/122404926){target="_blank"}
@@ -39,6 +40,7 @@ Github仓库地址：[facial-recognition-system](https://github.com/Wcowin/facia
 
 
 **示意图**
+
 ![image-20220109232309780](https://vehicle4cm.oss-cn-beijing.aliyuncs.com/typoraimgs/image-20220109232309780.png)
 
 ## 创建虚拟环境
