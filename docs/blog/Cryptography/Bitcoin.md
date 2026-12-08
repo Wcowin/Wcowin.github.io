@@ -1,10 +1,7 @@
 ---
 title: 比特币体系：从零开始理解加密货币
-status: new
-description: 通俗易懂讲解比特币的基本原理、运作机制和核心创新
 tags:
   - 密码学
-authors: [Wcowin]
 date: 2026-02-08
 ---
 

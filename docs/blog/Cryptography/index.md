@@ -45,6 +45,9 @@ status: new
     ---
 
     - [第5章 消息认证与哈希函数](../Cryptography/HashAndMAC.md)
+    - [BLAKE3 原理详解：从文件指纹到并行哈希](blake3.md)
+    - [Merkle 树与包含证明：怎样只用三个摘要验证一条记录](merkle-tree.md)
+    - [密码学承诺：如何先锁定一个值，之后再公开](cryptographic-commitment.md)
 
 -   :octicons-pencil-16:{ .lg .middle } __数字签名与认证__
 
@@ -66,6 +69,8 @@ status: new
     - [现代密码学发展](../Cryptography/ModernCryptography.md)
     - [后量子密码学：ML-KEM 与 ML-DSA 原理详解](post-quantum-ml-kem-ml-dsa.md)
     - [zk-SNARK 原理详解：从直觉到可运行实现](../Cryptography/zkSNARK.md)
+    - [Groth16 动手入门：用 Go 生成并验证第一份证明](groth16-gnark.md)
+    - [Poseidon2 原理详解：从有限域运算到哈希置换](poseidon2.md)
     - [图像零知识证明：如何证明图片经过了可信且合规的处理](../Cryptography/ImageZeroKnowledgeProof.md)
     - [KZG 多项式承诺：原理、构造与研究进展](../Cryptography/KZG.md)
     - [IPA 多项式承诺与 R1CS：原理、关系及代码实验](../Cryptography/IPA-R1CS.md)

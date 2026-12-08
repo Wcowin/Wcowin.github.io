@@ -54,6 +54,7 @@ hide_comment: true
     - [具身智能](/develop/AI/embodied-ai/) - 当 AI 拥有身体，物理世界迎来新纪元
     - [Claude Code 指南](/develop/Claude-Code/) - Anthropic 的 AI 编程助手
     - [Codex 指南](/develop/ChatGPT.md) - OpenAI 的 AI 编程助手
+    - [CodeBuddy 中安装 Codex 扩展](/develop/AI/codebuddy-codex-extension/) - 市场差异与 CLI 安装实战
     - [CC Switch](/develop/AI/cc-switch/) - Claude Code / Codex 模型切换工具
     - [OpenClaw](/develop/AI/openclaw/) - 本地优先的开源 AI Agent 平台
     - [Hermes Agent](/develop/AI/hermes-agent/) - 自进化的 AI Agent（内置学习闭环）
