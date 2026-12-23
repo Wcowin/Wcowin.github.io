@@ -278,6 +278,7 @@ nav = [
                 { "密码协议与应用" = "blog/Cryptography/ProtocolAndApplication.md" },
                 { "现代密码学发展" = "blog/Cryptography/ModernCryptography.md" },
                 { "后量子密码学：ML-KEM 与 ML-DSA 原理详解" = "blog/Cryptography/post-quantum-ml-kem-ml-dsa.md" },
+                { "Anthropic crypto-notes 与比特币、Zcash 的后量子化边界" = "blog/Cryptography/crypto-notes-post-quantum.md" },
             ]},
             { "零知识证明" = [
                 { "可验证计算的本质" = "blog/Cryptography/VerifiableComputation.md" },

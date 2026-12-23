@@ -68,6 +68,7 @@ status: new
     - [密码协议与应用](../Cryptography/ProtocolAndApplication.md)
     - [现代密码学发展](../Cryptography/ModernCryptography.md)
     - [后量子密码学：ML-KEM 与 ML-DSA 原理详解](post-quantum-ml-kem-ml-dsa.md)
+    - [Anthropic crypto-notes 技术解读：比特币与 Zcash 的后量子化边界](crypto-notes-post-quantum.md)
     - [zk-SNARK 原理详解：从直觉到可运行实现](../Cryptography/zkSNARK.md)
     - [Groth16 动手入门：用 Go 生成并验证第一份证明](groth16-gnark.md)
     - [Poseidon2 原理详解：从有限域运算到哈希置换](poseidon2.md)
