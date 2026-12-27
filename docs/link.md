@@ -1421,10 +1421,21 @@ comments: false
     <img class="ava" loading="lazy" decoding="async" src="https://blog.tuckferry.cn/img/sherii.webp" />
     <div class="card-header">
       <div>
-        <a href="https://blog.tuckferry.cn/" target="_blank">这是哪里</a>
+          <a href="https://blog.tuckferry.cn/" target="_blank">这是哪里</a>
+        </div>
+        <div class="info">
+          充满回忆
+        </div>
+      </div>
+    </div>
+  <div class="card">
+    <img class="ava" loading="lazy" decoding="async" src="https://blog.hazenix.top/assets/avatar-BCWxo54G.webp" />
+    <div class="card-header">
+      <div>
+        <a href="https://blog.hazenix.top/home" target="_blank">Hazenix 的后端札记</a>
       </div>
       <div class="info">
-        充满回忆
+        我会一直走，走到灯火通明
       </div>
     </div>
   </div>
