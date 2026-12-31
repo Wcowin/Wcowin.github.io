@@ -426,7 +426,8 @@ nav = [
         { "年度总结" = [
             { "2023" = "about/zongjie/2023.md" },
             { "2024" = "about/zongjie/2024.md" },
-            { "2025" = "about/zongjie/2025.md"}
+            { "2025" = "about/zongjie/2025.md" },
+            { "2026" = "about/zongjie/2026.md" }
         ]},
         { "考研(已完结)" = "about/kaoyan.md" }
     ]},

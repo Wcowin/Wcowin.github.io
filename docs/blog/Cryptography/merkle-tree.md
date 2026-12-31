@@ -101,3 +101,7 @@ print("原记录通过，改内容或索引均失败")
 
 - [RFC 9162：Certificate Transparency Version 2.0](https://www.rfc-editor.org/rfc/rfc9162.html)
 - [消息认证与哈希函数](HashAndMAC.md)
+
+**版权声明：**
+
+Wcowin原创 未经允许不得擅自转载 否则一律追究责任

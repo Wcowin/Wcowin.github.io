@@ -65,3 +65,7 @@ Poseidon2 论文给出了海绵模式与压缩模式的设计。在海绵模式�
 
 - [Grassi、Khovratovich 和 Schofnegger，Poseidon2: A Faster Version of the Poseidon Hash Function](https://eprint.iacr.org/2023/323)
 - [Poseidon2 公开参考实现中的置换代码](https://github.com/HorizenLabs/poseidon2/blob/main/plain_implementations/src/poseidon2/poseidon2.rs)
+
+**版权声明：**
+
+Wcowin原创 未经允许不得擅自转载 否则一律追究责任

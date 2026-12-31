@@ -115,3 +115,7 @@ b3sum --no-names --length 64 demo.txt
 [b3sum 官方文档]: https://github.com/BLAKE3-team/BLAKE3/blob/master/b3sum/README.md
 [官方实现与测试向量]: https://github.com/BLAKE3-team/BLAKE3/blob/master/test_vectors/test_vectors.json
 [Argon2 规范]: https://www.rfc-editor.org/rfc/rfc9106.html
+
+**版权声明：**
+
+Wcowin原创 未经允许不得擅自转载 否则一律追究责任

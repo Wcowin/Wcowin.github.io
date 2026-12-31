@@ -86,3 +86,7 @@ print("正确开口通过，改金额或随机量均失败")
 
 - [Dan Boneh 和 Victor Shoup，A Graduate Course in Applied Cryptography](https://crypto.stanford.edu/~dabo/cryptobook/)，参见承诺方案与随机预言机相关章节。
 - [Stanford CS355：Commitment Schemes](https://cs355.stanford.edu/schedule/foundations/lecture-4/)
+
+**版权声明：**
+
+Wcowin原创 未经允许不得擅自转载 否则一律追究责任

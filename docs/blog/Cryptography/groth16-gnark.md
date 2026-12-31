@@ -136,3 +136,7 @@ func must(err error) {
 - [Jens Groth，On the Size of Pairing-Based Non-interactive Arguments](https://eprint.iacr.org/2016/260)
 - [gnark 官方文档：创建和验证证明](https://docs.gnark.consensys.com/how-to/prove)
 - [zk-SNARK 原理详解](zkSNARK.md)
+
+**版权声明：**
+
+Wcowin原创 未经允许不得擅自转载 否则一律追究责任
